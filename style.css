@@ -1,160 +1,572 @@
-*{box-sizing:border-box}
-:root{color-scheme:dark}
-body{margin:0;padding:0;font-family:Arial,sans-serif;background:#061b1b;color:#f5f5f5}
-button{border:0;border-radius:5px;padding:11px 14px;font-weight:700;cursor:pointer;background:#d7b56d;color:#111}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #f5d995;outline-offset:2px}
-[hidden]{display:none!important}
-.site-header{padding:15px 22px 8px}
-.site-header h1{text-align:left;font-size:30px;letter-spacing:2px;color:#fff;margin:6px 0}
-.creator-top{color:#9aafaa;font-size:13px;margin:5px 0}
-.creator-top strong{color:#d7b56d}
-.site-header .tagline{text-align:left;color:#d0ded9;font-size:16px;font-weight:400;margin:8px 0 14px}
-#mainContent{background:radial-gradient(circle at center,#123c38,#061b1b 75%);padding:16px}
-.auth-container{position:relative;isolation:isolate;overflow:hidden;max-width:620px;min-height:250px;margin:12px auto 22px;padding:22px;background:#080b0d;border:1px solid #31544e;border-radius:7px}
-.login-poster-wall{position:absolute;inset:0;z-index:-1;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:.38;transform:rotate(-8deg) scale(1.25)}
-.poster-track{display:flex;gap:10px;width:max-content;animation:posterMove 45s linear infinite}
-.poster-track:nth-child(2){animation-direction:reverse;animation-duration:55s}
-.poster-track:nth-child(3){animation-duration:65s}
-.poster-track img{width:90px;height:130px;object-fit:cover;border-radius:4px}
-.auth-content{position:relative;z-index:1;max-width:390px;margin:auto;padding:15px;background:rgba(3,13,12,.78);border-radius:6px;text-align:center}
-.auth-content h2{color:#d7b56d;margin:5px 0 16px}
-.auth-content input:not([type=file]){display:block;width:100%;padding:12px;margin:9px 0;background:#102522;color:#fff;border:1px solid #54766c;border-radius:4px;font-size:15px}
-.auth-content button{width:100%;margin:6px 0}
-#authMessage{overflow-wrap:anywhere;color:#b8e3c8;font-size:13px}
-#profileSection{margin-top:15px;padding:12px;background:#102522;border-radius:5px;text-align:left}
-#profileSection h2{text-align:center}
-#profilePicture{display:block;margin:10px auto;border-radius:50%;object-fit:cover;border:2px solid #d7b56d}
-#profileImageInput{width:100%;margin:8px 0}
-#profileSection p{font-size:12px;overflow-wrap:anywhere}
-.movie-discovery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 28px}
-.movie-discovery section{min-width:0;padding:12px;background:rgba(0,0,0,.25);border:1px solid #31544e;border-radius:5px}
-.movie-discovery section h2,#language-section h2{text-align:center;color:#d7b56d;font-size:16px;margin:5px 0 14px}
-.trending-tabs{display:flex;gap:6px;margin:10px 0}
-.trending-tabs button{flex:1;padding:8px 4px;font-size:12px}
-.trending-tabs button.active{background:#fff0bd;outline:1px solid white}
-#trendingMovies{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px}
-#trendingMovies::-webkit-scrollbar{display:none}
-#trendingMovies .movie-card{flex:0 0 100%;min-width:100%;scroll-snap-align:start}
-#upcomingMovies{display:grid;grid-template-columns:1fr;gap:10px}
-.discovery-card{min-width:0;background:#102522;border:1px solid #42645c;border-radius:4px;overflow:hidden}
-.discovery-card img{display:block;width:100%;height:150px;object-fit:cover}
-.discovery-card h3{font-size:12px;margin:8px;color:#fff}
-.discovery-card p{font-size:11px;margin:7px;color:#c5d1cb}
-.discovery-card button{display:block;width:calc(100% - 14px);margin:7px;padding:8px;font-size:11px}
-#language-section{margin:20px 0;padding:18px 8px;border-block:1px solid #31544e;text-align:center}
-#languageToggle{background:#244b40;color:#fff;border:1px solid #66877c}
-#languageMenu{margin-top:12px}
-#movieLanguage{width:min(100%,300px);padding:11px;background:#102522;color:#fff;border:1px solid #66877c;border-radius:4px}
-#languageMenu button{margin:8px}
-.top-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.top-buttons button{padding:11px 17px}
-.watchlist-btn{background:#b8323e;color:white}
-.game-btn{background:#244b40;color:white;border:1px solid #66877c}
-.search-box{display:flex;gap:8px;max-width:650px;margin:22px auto}
-.search-box input{flex:1;min-width:0;padding:13px;background:#102522;color:#fff;border:1px solid #54766c;border-radius:4px;font-size:15px}
-.search-box button{background:#d7b56d}
-#movies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:12px;margin:20px 0}
-.movie-card{position:relative;min-width:0;overflow:hidden;background:#102522;border:1px solid #42645c;border-radius:4px}
+*{box-sizing:border-box}:root{color-scheme:dark}body{margin:0;padding:0;font-family:Arial,sans-serif;background:#061b1b;color:#f5f5f5}button{border:0;border-radius:5px;padding:11px 14px;font-weight:700;cursor:pointer;background:#d7b56d;color:#111}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #f5d995;outline-offset:2px}[hidden]{display:none!important}.site-header{padding:15px 22px 8px}.site-header h1{text-align:left;font-size:30px;letter-spacing:2px;color:#fff;margin:6px 0}.creator-top{color:#9aafaa;font-size:13px;margin:5px 0}.creator-top strong{color:#d7b56d}.site-header .tagline{text-align:left;color:#d0ded9;font-size:16px;font-weight:400;margin:8px 0 14px}#mainContent{background:radial-gradient(circle at center,#123c38,#061b1b 75%);padding:16px}.auth-container{position:relative;isolation:isolate;overflow:hidden;max-width:620px;min-height:310px;margin:12px auto 22px;padding:22px;background:transparent;border:1px solid #31544e;border-radius:7px}.login-poster-wall{position:absolute;inset:-35px;z-index:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:.78;transform:rotate(-8deg) scale(1.15);pointer-events:none}.poster-track{display:flex;gap:10px;width:max-content;min-height:130px;animation:posterMove 45s linear infinite;will-change:transform}.poster-track:nth-child(2){animation-direction:reverse;animation-duration:55s}.poster-track:nth-child(3){animation-duration:65s}.poster-track img{display:block;flex:0 0 90px;width:90px;height:130px;object-fit:cover;border-radius:4px;box-shadow:0 3px 12px rgba(0,0,0,.65)}.auth-content{position:relative;z-index:2;max-width:390px;margin:auto;padding:15px;background:rgba(3,13,12,.88);border-radius:6px;text-align:center}.auth-content h2{color:#d7b56d;margin:5px 0 16px}.auth-content input:not([type=file]){display:block;width:100%;padding:12px;margin:9px 0;background:#102522;color:#fff;border:1px solid #54766c;border-radius:4px;font-size:15px}.auth-content button{width:100%;margin:6px 0}#authMessage{overflow-wrap:anywhere;color:#b8e3c8;font-size:13px}#profileSection{margin-top:15px;padding:12px;background:#102522;border-radius:5px;text-align:left}#profileSection h2{text-align:center}#profilePicture{display:block;margin:10px auto;border-radius:50%;object-fit:cover;border:2px solid #d7b56d}#profileImageInput{width:100%;margin:8px 0}#profileSection p{font-size:12px;overflow-wrap:anywhere}.movie-discovery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 28px}.movie-discovery section{min-width:0;padding:12px;background:rgba(0,0,0,.25);border:1px solid #31544e;border-radius:5px}.movie-discovery section h2,#language-section h2{text-align:center;color:#d7b56d;font-size:16px;margin:5px 0 14px}.trending-tabs{display:flex;gap:6px;margin:10px 0}.trending-tabs button{flex:1;padding:8px 4px;font-size:12px}.trending-tabs button.active{background:#fff0bd;outline:1px solid white}#trendingMovies,#upcomingMovies{display:flex;width:100%;gap:0;overflow:hidden;position:relative;scroll-behavior:smooth;padding:3px}#trendingMovies .discovery-card,#upcomingMovies .discovery-card{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box}.discovery-card{min-width:0;background:#102522;border:1px solid #42645c;border-radius:4px;overflow:hidden}.discovery-card img{display:block;width:100%;height:230px;object-fit:cover}.discovery-card h3{font-size:16px;padding:5px;margin:8px;color:#fff}.discovery-card p{font-size:14px;margin:7px;color:#c5d1cb}.discovery-card button{display:block;width:calc(100% - 14px);margin:7px;padding:11px;font-size:14px}#language-section{margin:20px 0;padding:18px 8px;border-block:1px solid #31544e;text-align:center}#languageToggle{background:#244b40;color:#fff;border:1px solid #66877c}#languageMenu{margin-top:12px}#movieLanguage{width:min(100%,300px);padding:11px;background:#102522;color:#fff;border:1px solid #66877c;border-radius:4px}#languageMenu button{margin:8px}.top-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.top-buttons button{padding:11px 17px}.watchlist-btn{background:#b8323e;color:white}.game-btn{background:#244b40;color:white;border:1px solid #66877c}.filter-open-btn{background:#d7b56d;color:#111}.search-box{display:flex;gap:8px;max-width:650px;margin:22px auto}.search-box input{flex:1;min-width:0;padding:13px;background:#102522;color:#fff;border:1px solid #54766c;border-radius:4px;font-size:15px}.search-box button{background:#d7b56d}#movies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:12px;margin:20px 0}.movie-card{position:relative;min-width:0;overflow:hidden;background:#102522;border:1px solid #42645c;border-radius:4px}#movies .movie-card:nth-child(5n+1),#movies .movie-card:nth-child(5n+3){grid-row:span 2}#movies .movie-card>img{display:block;width:100%;height:100%;min-height:100%;object-fit:cover}#movies .movie-card h3{position:absolute;left:0;right:0;bottom:0;margin:0;padding:35px 8px 9px;background:linear-gradient(transparent,rgba(0,0,0,.96));color:#fff;font-size:13px;pointer-events:none}#movies .movie-card p{font-size:11px;margin:4px 7px;color:#e2d8c2}#movies .movie-card button{position:relative;z-index:2;width:calc(100% - 12px);margin:3px 6px;padding:7px 4px;font-size:10px}#movie-details{max-width:950px;margin:10px auto 30px;background:#061b1b;color:#fff;overflow:hidden;border:1px solid #31544e;border-radius:5px}.cinema-back-button{margin:12px;background:#183b34;color:white;border:1px solid #66877c}.cinema-hero{min-height:280px;padding:18px 12px;background-color:#102522;background-size:cover;background-position:center;display:flex;align-items:center}.cinema-hero-content{display:flex;align-items:center;gap:14px;width:100%;max-width:900px;margin:auto}.cinema-main-poster{width:115px;max-width:38%;flex-shrink:0;border-radius:7px;box-shadow:0 8px 25px #000}.cinema-main-info{min-width:0}.cinema-main-info h1{font-size:22px;line-height:1.2;margin:0 0 7px;color:white;text-align:left}.cinema-tagline{font-size:11px;color:#d0c6ad}.cinema-meta,.cinema-genres,.cinema-actions{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}.cinema-meta span{font-size:10px;padding:5px 6px;background:#ffffff20;border-radius:4px}.cinema-genres span{font-size:10px;padding:5px 7px;background:#d7b56d;color:#111;border-radius:3px}.cinema-trailer-button,.cinema-watch-button,.cinema-favorite-button{padding:9px 10px;font-size:10px;border-radius:4px;font-weight:bold;text-decoration:none;border:1px solid #66877c;cursor:pointer}.cinema-trailer-button{background:#d7b56d;color:#111}.cinema-watch-button{background:#244b40;color:white}.cinema-favorite-button{background:#a52d4b;color:white}.cinema-section-title{font-size:19px;color:#d7b56d;margin:22px 13px 12px}.cinema-overview{margin:0 13px;color:#d0d8d3;font-size:13px;line-height:1.7}.cinema-crew-info{display:flex;flex-wrap:wrap;gap:20px;padding:12px;font-size:12px;border-bottom:1px solid #29483f}.cinema-cast-list{display:flex;gap:10px;overflow-x:auto;padding:8px 13px 15px;scroll-snap-type:x mandatory}.cinema-cast-card{flex:0 0 105px;background:#102522;border:1px solid #29483f;border-radius:6px;overflow:hidden;scroll-snap-align:start}.cinema-cast-card img{width:100%;height:125px;object-fit:cover;display:block}.cinema-cast-card h4,.cinema-cast-card p{font-size:11px;padding:0 7px}.cinema-cast-card p{font-size:10px;color:#b8c8bf}.cinema-key-crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 13px}.cinema-key-crew-card{background:#102522;border:1px solid #29483f;padding:11px;border-radius:5px;font-size:11px}.cinema-key-crew-card strong{color:#d7b56d}.cinema-review-section{margin:0 13px 20px;padding:14px;background:#102522;border:1px solid #29483f;border-radius:6px}.cinema-review-section select,.cinema-review-section textarea{display:block;width:100%;padding:11px;margin:9px 0;background:#071b19;color:white;border:1px solid #49675e;border-radius:5px;font-size:14px}.cinema-review-section textarea{min-height:85px}.cinema-review-section button{background:#d7b56d;color:#111}.review-card{padding:12px;margin-top:10px;background:#18332e;border-radius:5px;overflow-wrap:anywhere}#watchlist-section{min-height:80vh;padding:20px;background:radial-gradient(circle at center,#123c38,#061b1b 80%);color:white}#watchlist-section h2{text-align:center;color:#d7b56d}#watchlistMovies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}#watchlistMovies .movie-card{min-height:180px}#watchlistMovies img{width:100%;height:150px;object-fit:cover}#watchlistMovies h3,#watchlistMovies p{margin:8px;font-size:12px}#watchlistMovies button{margin:7px;font-size:11px}#movie-game{max-width:550px;margin:25px auto;padding:22px 16px;background:#102522;border:1px solid #42645c;border-radius:10px;text-align:center}#movie-game h2{color:#d7b56d}.game-info{display:flex;justify-content:space-around;gap:10px;padding:13px;background:#18332e;border-radius:8px}.emoji-box{padding:22px;background:#18332e;border-radius:8px;margin:18px 0}.emoji-box h3{font-size:42px;margin:0}#game-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}#game-options button{background:#244b40;color:white}#game-message{font-weight:bold}
+#filterPage{min-height:80vh;padding:16px;background:radial-gradient(circle at top,#123c38,#061b1b 75%)}.filter-header{text-align:center;max-width:800px;margin:0 auto 18px}.filter-header h2{color:#d7b56d;margin:14px 0 6px}.filter-header p{color:#c5d1cb;font-size:13px}.filter-back{display:block;margin:0 auto 12px;background:#244b40;color:#fff;border:1px solid #66877c}.filter-panel{max-width:900px;margin:auto;padding:16px;background:#102522;border:1px solid #42645c;border-radius:8px}.filter-panel h3{color:#d7b56d;border-bottom:1px solid #31544e;padding-bottom:8px;margin:20px 0 12px}.filter-panel h3:first-child{margin-top:0}.filter-panel small{color:#b7c8c0;font-size:11px;font-weight:normal}.filter-check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.filter-check-grid label{font-size:13px;color:#e4ece8;display:flex;align-items:center;gap:6px}.filter-check-grid input{accent-color:#d7b56d;width:16px;height:16px}.filter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}.filter-fields label{display:flex;flex-direction:column;gap:7px;color:#e4ece8;font-size:13px}.filter-fields input,.filter-fields select{width:100%;padding:11px;background:#071b19;color:white;border:1px solid #54766c;border-radius:5px}.sort-field{grid-column:1/-1}.filter-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.filter-actions button{min-width:145px}.filter-actions .reset-filter{background:#244b40;color:white;border:1px solid #66877c}#filterStatus{max-width:900px;margin:15px auto;color:#d7b56d;text-align:center;font-size:14px}.filter-results{max-width:1000px;margin:15px auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.filter-results .movie-card{min-height:300px}.filter-results .movie-card img{width:100%;height:180px;object-fit:cover;display:block}.filter-results .movie-card h3{margin:8px;font-size:13px}.filter-results .movie-card p{margin:7px;font-size:11px;color:#d0ded9}.filter-results .movie-card button{display:block;width:calc(100% - 14px);margin:6px 7px;padding:8px;font-size:11px}@keyframes posterMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(min-width:700px){.cinema-hero{min-height:380px;padding:30px}.cinema-main-poster{width:190px}.cinema-main-info h1{font-size:35px}.cinema-overview{font-size:15px}.cinema-cast-card{flex-basis:135px}.cinema-cast-card img{height:165px}}@media(max-width:600px){#mainContent{padding:10px}.movie-discovery{gap:8px}.movie-discovery section{padding:8px 6px}.movie-discovery section h2{font-size:13px}#movies{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px;gap:8px}#movies .movie-card h3{font-size:12px}#movies .movie-card button{font-size:9px;padding:6px 2px}.site-header h1{font-size:26px}.cinema-hero{min-height:250px}.cinema-main-poster{width:105px}.cinema-main-info h1{font-size:19px}.filter-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-results{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-results .movie-card{min-height:270px}.filter-results .movie-card img{height:150px}}@media(max-width:360px){.search-box{flex-direction:column}.movie-discovery{grid-template-columns:1fr 1fr}.cinema-hero-content{gap:9px}.cinema-main-poster{width:90px}.cinema-meta span{font-size:9px}.filter-fields{grid-template-columns:1fr}.sort-field{grid-column:auto}.filter-check-grid{grid-template-columns:1fr 1fr}}
+
+/* CineMatch interface refinements */
+.account-bar{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:0 18px 12px;color:#d0ded9;font-size:13px}
+.account-bar button{padding:8px 12px;font-size:12px}
+.account-bar .account-logout{background:#8f2e3b;color:#fff}
+#profileSection{max-width:620px;margin:14px auto 22px;padding:18px;background:#102522;border:1px solid #31544e;border-radius:7px;color:#fff}
+.movie-discovery{display:flex;flex-direction:column;gap:18px}
+.movie-discovery section{width:100%;padding:13px}
+.movie-discovery section h2{text-align:left;font-size:19px;margin:4px 2px 12px}
+#upcomingMovies,#trendingMovies{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 12px;scroll-behavior:smooth;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+#upcomingMovies .discovery-card,#trendingMovies .discovery-card{flex:0 0 145px;width:145px;min-width:145px;scroll-snap-align:start}
+.discovery-card img{height:205px}
+.discovery-card h3{font-size:13px;line-height:1.3;min-height:34px}
+.discovery-card p{font-size:12px}
+#upcomingMovies::-webkit-scrollbar,#trendingMovies::-webkit-scrollbar{height:6px}
+#upcomingMovies::-webkit-scrollbar-thumb,#trendingMovies::-webkit-scrollbar-thumb{background:#54766c;border-radius:8px}
+@media(max-width:600px){.movie-discovery{display:flex;flex-direction:column}.movie-discovery section h2{font-size:17px}#upcomingMovies .discovery-card,#trendingMovies .discovery-card{flex-basis:132px;width:132px;min-width:132px}.discovery-card img{height:185px}.account-bar{justify-content:center}}
+
+/* Movie details open as an in-page interface, not a browser tab. */
+#movie-details{min-height:80vh;width:100%;max-width:1100px;margin:0 auto 24px;animation:detailEnter .22s ease-out;}
+@keyframes detailEnter{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#movie-details{animation:none}}
+
+/* Ensure the login poster animation remains visible behind the login panel. */
+#loginPosterWall .poster-track:nth-child(2){animation-direction:reverse;animation-duration:55s}
+#loginPosterWall .poster-track:nth-child(3){animation-duration:65s}
+@media(prefers-reduced-motion:reduce){#loginPosterWall .poster-track{animation:none}}
+
+.external-ratings{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.external-rating{display:flex;flex-direction:column;gap:5px;min-width:112px;padding:9px 11px;background:rgba(3,13,12,.82);border:1px solid #54766c;border-radius:6px}.external-rating strong{font-size:11px;color:#d7b56d}.external-rating span{font-size:15px;font-weight:700;color:#fff}.ratings-note{font-size:10px;color:#b7c8c0;margin:8px 0}
+
+/* Professional button system — consistent across CineMatch */
+button,
+.cinema-trailer-button,
+.cinema-watch-button,
+.cinema-favorite-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid rgba(215,181,109,.42);
+  border-radius: 8px;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.09), rgba(0,0,0,.07));
+  box-shadow: 0 2px 7px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, filter .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+button:hover,
+.cinema-trailer-button:hover,
+.cinema-watch-button:hover,
+.cinema-favorite-button:hover {
+  filter: brightness(1.09);
+  border-color: rgba(255,225,165,.8);
+  box-shadow: 0 4px 12px rgba(0,0,0,.3), 0 0 0 1px rgba(215,181,109,.12);
+  transform: translateY(-1px);
+}
+button:active,
+.cinema-trailer-button:active,
+.cinema-watch-button:active,
+.cinema-favorite-button:active {
+  transform: translateY(1px) scale(.985);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.22);
+}
+button:focus-visible,
+.cinema-trailer-button:focus-visible,
+.cinema-watch-button:focus-visible,
+.cinema-favorite-button:focus-visible {
+  outline: 2px solid #f5d995;
+  outline-offset: 3px;
+}
+button:disabled,
+.cinema-trailer-button[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  filter: grayscale(.25);
+  transform: none;
+}
+/* Keep the established gold / green / red meaning, but refine each variant. */
+button:not(.watchlist-btn):not(.game-btn):not(.cinema-watch-button):not(.cinema-favorite-button):not(.filter-back):not(.filter-actions .reset-filter):not(.cinema-back-button) {
+  border-color: rgba(215,181,109,.48);
+}
+.watchlist-btn,.cinema-favorite-button,.account-logout {
+  border-color: rgba(255,145,155,.38);
+}
+.game-btn,.cinema-watch-button,.filter-back,.filter-actions .reset-filter,.cinema-back-button {
+  border-color: rgba(126,177,157,.45);
+}
+.trending-tabs button { min-height: 38px; padding: 8px 12px; border-radius: 7px; }
+.discovery-card button,.filter-results .movie-card button,#watchlistMovies button {
+  min-height: 38px;
+  width: calc(100% - 16px);
+  margin: 6px 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.auth-content button { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  button,.cinema-trailer-button,.cinema-watch-button,.cinema-favorite-button { transition: none; }
+}
+
+/* ===== CineMatch Cyberpunk visual theme ===== */
+:root{color-scheme:dark;--cp-bg:#080713;--cp-panel:#111027;--cp-panel2:#17152f;--cp-cyan:#00f5ff;--cp-pink:#ff2bd6;--cp-purple:#9b5cff;--cp-text:#f2f4ff;--cp-muted:#a8a9c7}
+body{background:var(--cp-bg);color:var(--cp-text);font-family:Arial,sans-serif}
+.site-header{background:linear-gradient(90deg,#090817 0%,#15102b 55%,#090817 100%);border-bottom:1px solid rgba(0,245,255,.35);box-shadow:0 5px 24px rgba(0,245,255,.08)}
+.site-header h1{color:#fff;text-shadow:0 0 8px rgba(0,245,255,.7),0 0 20px rgba(255,43,214,.35)}
+.creator-top,.site-header .tagline{color:var(--cp-muted)}
+.creator-top strong{color:var(--cp-pink)}
+#mainContent,#watchlist-section,#filterPage{background:radial-gradient(ellipse at 50% 0%,#21153d 0%,#0d0b20 48%,#080713 100%);color:var(--cp-text)}
+button,.cinema-trailer-button,.cinema-watch-button,.cinema-favorite-button{background-color:#17142d;color:#f7f6ff;border:1px solid rgba(0,245,255,.65);border-radius:7px;box-shadow:0 0 8px rgba(0,245,255,.12),inset 0 0 10px rgba(0,245,255,.04)}
+button:hover,.cinema-trailer-button:hover,.cinema-watch-button:hover,.cinema-favorite-button:hover{border-color:var(--cp-pink);box-shadow:0 0 10px rgba(0,245,255,.28),0 0 18px rgba(255,43,214,.16);filter:brightness(1.12)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cp-pink);outline-offset:3px}
+.auth-container{background:rgba(8,7,19,.28);border:1px solid rgba(0,245,255,.55);box-shadow:0 0 18px rgba(0,245,255,.13),inset 0 0 22px rgba(155,92,255,.08)}
+.login-poster-wall{opacity:.82}
+.poster-track img{border:1px solid rgba(0,245,255,.3);box-shadow:0 0 12px rgba(0,245,255,.22),0 4px 16px #000}
+.auth-content{background:rgba(12,10,29,.91);border:1px solid rgba(255,43,214,.5);box-shadow:0 0 22px rgba(255,43,214,.12);backdrop-filter:blur(5px)}
+.auth-content h2,#profileSection h2,.movie-discovery section h2,#language-section h2,.cinema-section-title,#watchlist-section h2,#movie-game h2,.filter-header h2,.filter-panel h3{color:var(--cp-cyan);text-shadow:0 0 9px rgba(0,245,255,.28)}
+.auth-content input:not([type=file]),.search-box input,#movieLanguage,.filter-fields input,.filter-fields select,.cinema-review-section select,.cinema-review-section textarea{background:#0b0a1b;color:var(--cp-text);border:1px solid rgba(0,245,255,.42);border-radius:6px}
+#profileSection,.movie-discovery section,.discovery-card,.movie-card,.filter-panel,#movie-game,.cinema-review-section,.cinema-cast-card,.cinema-key-crew-card{background:linear-gradient(145deg,#17142f,#0e0c20);border:1px solid rgba(0,245,255,.3);box-shadow:0 5px 18px rgba(0,0,0,.25)}
+#profilePicture{border-color:var(--cp-pink);box-shadow:0 0 12px rgba(255,43,214,.35)}
+.movie-discovery section h2{border-bottom:1px solid rgba(0,245,255,.25);padding-bottom:8px}
+.discovery-card img{filter:saturate(1.12)}
+.discovery-card h3,#movies .movie-card h3{color:#fff}
+.discovery-card p,.discovery-card .muted{color:var(--cp-muted)}
+#upcomingMovies::-webkit-scrollbar-thumb,#trendingMovies::-webkit-scrollbar-thumb,.cinema-cast-list::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--cp-cyan),var(--cp-pink));border-radius:8px}
+#language-section{border-color:rgba(0,245,255,.3)}
+#languageToggle,.game-btn,.filter-back,.filter-actions .reset-filter,.cinema-back-button,#game-options button{background:linear-gradient(135deg,#17142f,#252047);color:#e9e8ff;border:1px solid rgba(155,92,255,.7)}
+.watchlist-btn,.account-bar .account-logout{background:linear-gradient(135deg,#43133f,#24102e);color:#fff;border:1px solid rgba(255,43,214,.65)}
+.filter-open-btn,.search-box button,.filter-actions button:not(.reset-filter),.auth-content button,.cinema-review-section button{background:linear-gradient(110deg,#00aebb,#5a3cba 62%,#c52a9d);color:#fff;border:1px solid rgba(0,245,255,.8);text-shadow:0 1px 2px #080713}
+.trending-tabs button.active{background:linear-gradient(110deg,#00aebb,#7d42bd);color:#fff;border-color:var(--cp-cyan);outline:0;box-shadow:0 0 12px rgba(0,245,255,.25)}
+#movie-details{background:#0b0a1b;border-color:rgba(0,245,255,.45);box-shadow:0 0 22px rgba(0,245,255,.09)}
+.cinema-hero{background-color:#17142f}
+.cinema-meta span{background:rgba(0,245,255,.12);border:1px solid rgba(0,245,255,.2)}
+.cinema-genres span{background:rgba(255,43,214,.16);border:1px solid rgba(255,43,214,.45);color:#ffd9f8}
+.cinema-tagline,.cinema-overview,.filter-header p,.filter-panel small,.cinema-cast-card p{color:var(--cp-muted)}
+.cinema-crew-info{border-color:rgba(0,245,255,.22)}
+.cinema-key-crew-card strong,.external-rating strong{color:var(--cp-cyan)}
+.cinema-review-section{background:#111027}
+.review-card,.game-info,.emoji-box{background:#1a1735;border:1px solid rgba(155,92,255,.25)}
+.filter-panel h3{border-color:rgba(0,245,255,.25)}
+.filter-check-grid label,.filter-fields label{color:#e4e4fa}
+.filter-check-grid input{accent-color:var(--cp-cyan)}
+#filterStatus{color:var(--cp-cyan)}
+.external-rating{background:rgba(14,12,32,.92);border-color:rgba(0,245,255,.4)}
+.external-rating span{color:#fff}
+.ratings-note{color:var(--cp-muted)}
+.account-bar{color:var(--cp-muted)}
+#authMessage{color:#8ffcff}
+@media(prefers-reduced-motion:no-preference){button,.cinema-trailer-button,.cinema-watch-button,.cinema-favorite-button{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,filter .16s ease}}
+
+/* ===== CineMatch Holographic Cinema theme ===== */
+:root{--hc-bg:#070b18;--hc-panel:#101a31;--hc-panel2:#162440;--hc-cyan:#65eaff;--hc-violet:#a78bfa;--hc-lilac:#d8c9ff;--hc-text:#f3f6ff;--hc-muted:#aab8d3}
+body{background:var(--hc-bg);color:var(--hc-text)}
+.site-header{background:linear-gradient(110deg,#080d1d 0%,#172347 52%,#10162d 100%);border-bottom:1px solid rgba(101,234,255,.3);box-shadow:0 8px 30px rgba(73,130,255,.1)}
+.site-header h1{color:#fff;text-shadow:0 0 12px rgba(101,234,255,.48),0 0 24px rgba(167,139,250,.3)}
+.creator-top strong{color:var(--hc-violet)}
+.creator-top,.site-header .tagline,.cinema-tagline,.cinema-overview,.filter-header p,.filter-panel small,.cinema-cast-card p,.ratings-note,.account-bar{color:var(--hc-muted)}
+#mainContent,#watchlist-section,#filterPage{background:radial-gradient(ellipse at 50% 0%,#1a2b50 0%,#0b1226 48%,#070b18 100%);color:var(--hc-text)}
+button,.cinema-trailer-button,.cinema-watch-button,.cinema-favorite-button{background:linear-gradient(145deg,#172744,#111a31);color:var(--hc-text);border:1px solid rgba(101,234,255,.45);box-shadow:0 3px 14px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08)}
+button:hover,.cinema-trailer-button:hover,.cinema-watch-button:hover,.cinema-favorite-button:hover{border-color:var(--hc-violet);box-shadow:0 0 14px rgba(101,234,255,.2),0 0 22px rgba(167,139,250,.14)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--hc-cyan);outline-offset:3px}
+.auth-container{background:rgba(8,13,29,.22);border:1px solid rgba(101,234,255,.48);box-shadow:0 0 24px rgba(101,234,255,.1),inset 0 0 30px rgba(167,139,250,.08)}
+.auth-content{background:rgba(12,20,41,.88);border:1px solid rgba(167,139,250,.55);box-shadow:0 8px 32px rgba(0,0,0,.35),0 0 20px rgba(101,234,255,.1);backdrop-filter:blur(9px)}
+.auth-content h2,#profileSection h2,.movie-discovery section h2,#language-section h2,.cinema-section-title,#watchlist-section h2,#movie-game h2,.filter-header h2,.filter-panel h3{color:var(--hc-cyan);text-shadow:0 0 12px rgba(101,234,255,.22)}
+.auth-content input:not([type=file]),.search-box input,#movieLanguage,.filter-fields input,.filter-fields select,.cinema-review-section select,.cinema-review-section textarea{background:#0a1227;color:var(--hc-text);border:1px solid rgba(101,234,255,.35)}
+#profileSection,.movie-discovery section,.discovery-card,.movie-card,.filter-panel,#movie-game,.cinema-review-section,.cinema-cast-card,.cinema-key-crew-card{background:linear-gradient(145deg,rgba(25,40,70,.94),rgba(12,20,40,.98));border:1px solid rgba(101,234,255,.24);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+#profilePicture{border-color:var(--hc-violet);box-shadow:0 0 14px rgba(167,139,250,.32)}
+.movie-discovery section h2{border-bottom:1px solid rgba(101,234,255,.22);padding-bottom:8px}
+.discovery-card h3,#movies .movie-card h3{color:#fff}.discovery-card p{color:var(--hc-muted)}
+#upcomingMovies::-webkit-scrollbar-thumb,#trendingMovies::-webkit-scrollbar-thumb,.cinema-cast-list::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--hc-cyan),var(--hc-violet));border-radius:8px}
+#language-section{border-color:rgba(101,234,255,.24)}
+#languageToggle,.game-btn,.filter-back,.filter-actions .reset-filter,.cinema-back-button,#game-options button{background:linear-gradient(135deg,#172744,#25254b);color:#eff4ff;border:1px solid rgba(167,139,250,.55)}
+.watchlist-btn,.account-bar .account-logout{background:linear-gradient(135deg,#382344,#20203e);color:#fff;border:1px solid rgba(216,170,255,.45)}
+.filter-open-btn,.search-box button,.filter-actions button:not(.reset-filter),.auth-content button,.cinema-review-section button{background:linear-gradient(110deg,#287f9c,#5967b8 58%,#8764c5);color:#fff;border:1px solid rgba(101,234,255,.6)}
+.trending-tabs button.active{background:linear-gradient(110deg,#287f9c,#7562bb);color:#fff;border-color:var(--hc-cyan);outline:0;box-shadow:0 0 14px rgba(101,234,255,.2)}
+#movie-details{background:#0b1429;border-color:rgba(101,234,255,.38);box-shadow:0 0 26px rgba(101,234,255,.08)}
+.cinema-hero{background-color:#172744}.cinema-meta span{background:rgba(101,234,255,.1);border:1px solid rgba(101,234,255,.2)}
+.cinema-genres span{background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.42);color:#e7ddff}
+.cinema-crew-info{border-color:rgba(101,234,255,.2)}
+.cinema-key-crew-card strong,.external-rating strong{color:var(--hc-cyan)}
+.cinema-review-section{background:#111d36}.review-card,.game-info,.emoji-box{background:#192746;border:1px solid rgba(167,139,250,.22)}
+.filter-panel h3{border-color:rgba(101,234,255,.2)}.filter-check-grid label,.filter-fields label{color:#e8edff}.filter-check-grid input{accent-color:var(--hc-cyan)}#filterStatus{color:var(--hc-cyan)}
+.external-rating{background:rgba(12,20,40,.92);border-color:rgba(101,234,255,.34)}.external-rating span{color:#fff}
+#loginPosterWall .poster-track img{border-color:rgba(101,234,255,.32);box-shadow:0 0 14px rgba(101,234,255,.18),0 4px 16px #000}
+
+/* Preserve the original mixed-size poster mosaic in search/results. */
+#movies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:12px}
 #movies .movie-card:nth-child(5n+1),#movies .movie-card:nth-child(5n+3){grid-row:span 2}
-#movies .movie-card>img{display:block;width:100%;height:100%;min-height:100%;object-fit:cover}
-#movies .movie-card h3{position:absolute;left:0;right:0;bottom:0;margin:0;padding:35px 8px 9px;background:linear-gradient(transparent,rgba(0,0,0,.96));color:#fff;font-size:13px;pointer-events:none}
-#movies .movie-card p{font-size:11px;margin:4px 7px;color:#e2d8c2}
-#movies .movie-card button{position:relative;z-index:2;width:calc(100% - 12px);margin:3px 6px;padding:7px 4px;font-size:10px}
-#movie-details{max-width:950px;margin:10px auto 30px;background:#061b1b;color:#fff;overflow:hidden;border:1px solid #31544e;border-radius:5px}
-.cinema-back-button{margin:12px;background:#183b34;color:white;border:1px solid #66877c}
-.cinema-hero{min-height:280px;padding:18px 12px;background-color:#102522;background-size:cover;background-position:center;display:flex;align-items:center}
-.cinema-hero-content{display:flex;align-items:center;gap:14px;width:100%;max-width:900px;margin:auto}
-.cinema-main-poster{width:115px;max-width:38%;flex-shrink:0;border-radius:7px;box-shadow:0 8px 25px #000}
-.cinema-main-info{min-width:0}
-.cinema-main-info h1{font-size:22px;line-height:1.2;margin:0 0 7px;color:white;text-align:left}
-.cinema-tagline{font-size:11px;color:#d0c6ad}
-.cinema-meta,.cinema-genres,.cinema-actions{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
-.cinema-meta span{font-size:10px;padding:5px 6px;background:#ffffff20;border-radius:4px}
-.cinema-genres span{font-size:10px;padding:5px 7px;background:#d7b56d;color:#111;border-radius:3px}
-.cinema-trailer-button,.cinema-watch-button,.cinema-favorite-button{padding:9px 10px;font-size:10px;border-radius:4px;font-weight:bold;text-decoration:none;border:1px solid #66877c;cursor:pointer}
-.cinema-trailer-button{background:#d7b56d;color:#111}
-.cinema-watch-button{background:#244b40;color:white}
-.cinema-favorite-button{background:#a52d4b;color:white}
-.cinema-section-title{font-size:19px;color:#d7b56d;margin:22px 13px 12px}
-.cinema-overview{margin:0 13px;color:#d0d8d3;font-size:13px;line-height:1.7}
-.cinema-crew-info{display:flex;flex-wrap:wrap;gap:20px;padding:12px;font-size:12px;border-bottom:1px solid #29483f}
-.cinema-cast-list{display:flex;gap:10px;overflow-x:auto;padding:8px 13px 15px;scroll-snap-type:x mandatory}
-.cinema-cast-card{flex:0 0 105px;background:#102522;border:1px solid #29483f;border-radius:6px;overflow:hidden;scroll-snap-align:start}
-.cinema-cast-card img{width:100%;height:125px;object-fit:cover;display:block}
-.cinema-cast-card h4,.cinema-cast-card p{font-size:11px;padding:0 7px}
-.cinema-cast-card p{font-size:10px;color:#b8c8bf}
-.cinema-key-crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 13px}
-.cinema-key-crew-card{background:#102522;border:1px solid #29483f;padding:11px;border-radius:5px;font-size:11px}
-.cinema-key-crew-card strong{color:#d7b56d}
-.cinema-review-section{margin:0 13px 20px;padding:14px;background:#102522;border:1px solid #29483f;border-radius:6px}
-.cinema-review-section select,.cinema-review-section textarea{display:block;width:100%;padding:11px;margin:9px 0;background:#071b19;color:white;border:1px solid #49675e;border-radius:5px;font-size:14px}
-.cinema-review-section textarea{min-height:85px}
-.cinema-review-section button{background:#d7b56d;color:#111}
-.review-card{padding:12px;margin-top:10px;background:#18332e;border-radius:5px;overflow-wrap:anywhere}
-#watchlist-section{min-height:80vh;padding:20px;background:radial-gradient(circle at center,#123c38,#061b1b 80%);color:white}
-#watchlist-section h2{text-align:center;color:#d7b56d}
-#watchlistMovies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-#watchlistMovies .movie-card{min-height:180px}
-#watchlistMovies img{width:100%;height:150px;object-fit:cover}
-#watchlistMovies h3,#watchlistMovies p{margin:8px;font-size:12px}
-#watchlistMovies button{margin:7px;font-size:11px}
-#movie-game{max-width:550px;margin:25px auto;padding:22px 16px;background:#102522;border:1px solid #42645c;border-radius:10px;text-align:center}
-#movie-game h2{color:#d7b56d}
-.game-info{display:flex;justify-content:space-around;gap:10px;padding:13px;background:#18332e;border-radius:8px}
-.emoji-box{padding:22px;background:#18332e;border-radius:8px;margin:18px 0}
-.emoji-box h3{font-size:42px;margin:0}
-#game-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-#game-options button{background:#244b40;color:white}
-#game-message{font-weight:bold}
-@keyframes posterMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(min-width:700px){.cinema-hero{min-height:380px;padding:30px}.cinema-main-poster{width:190px}.cinema-main-info h1{font-size:35px}.cinema-overview{font-size:15px}.cinema-cast-card{flex-basis:135px}.cinema-cast-card img{height:165px}}
-@media(max-width:600px){#mainContent{padding:10px}.movie-discovery{gap:8px}.movie-discovery section{padding:8px 6px}.movie-discovery section h2{font-size:13px}#movies{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px;gap:8px}#movies .movie-card h3{font-size:12px}#movies .movie-card button{font-size:9px;padding:6px 2px}.site-header h1{font-size:26px}.cinema-hero{min-height:250px}.cinema-main-poster{width:105px}.cinema-main-info h1{font-size:19px}}
-@media(max-width:360px){.search-box{flex-direction:column}.movie-discovery{grid-template-columns:1fr 1fr}.cinema-hero-content{gap:9px}.cinema-main-poster{width:90px}.cinema-meta span{font-size:9px}}
+#movies .movie-card>img{width:100%;height:100%;min-height:100%;object-fit:cover}
+@media(max-width:600px){#movies{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:125px;gap:8px}}
 
-/* TRENDING AND UPCOMING MOVIE SLIDERS */
 
-#trendingMovies,
-#upcomingMovies {
-    display: flex !important;
-    width: 100%;
-    gap: 0;
-    overflow: hidden;
-    position: relative;
-    scroll-behavior: smooth;
-    padding: 3px;
+/* Movie-specific colour atmosphere sampled from each movie's TMDB artwork. */
+#movie-details.movie-personal-theme{
+  --movie-accent:#65eaff;
+  --movie-deep:#101b3b;
+  border-color:color-mix(in srgb,var(--movie-accent) 62%,transparent);
+  box-shadow:0 0 26px color-mix(in srgb,var(--movie-accent) 18%,transparent);
+  background:linear-gradient(155deg,var(--movie-deep),#080b18 68%);
+}
+#movie-details.movie-personal-theme .cinema-hero{
+  background-color:var(--movie-deep);
+  border-bottom:1px solid color-mix(in srgb,var(--movie-accent) 38%,transparent);
+}
+#movie-details.movie-personal-theme .cinema-section-title,
+#movie-details.movie-personal-theme .cinema-key-crew-card strong,
+#movie-details.movie-personal-theme .external-rating strong{
+  color:var(--movie-accent);
+  text-shadow:0 0 12px color-mix(in srgb,var(--movie-accent) 34%,transparent);
+}
+#movie-details.movie-personal-theme .cinema-meta span,
+#movie-details.movie-personal-theme .cinema-genres span,
+#movie-details.movie-personal-theme .cinema-cast-card,
+#movie-details.movie-personal-theme .cinema-key-crew-card,
+#movie-details.movie-personal-theme .cinema-review-section{
+  border-color:color-mix(in srgb,var(--movie-accent) 42%,transparent);
+}
+#movie-details.movie-personal-theme .cinema-genres span,
+#movie-details.movie-personal-theme .cinema-trailer-button{
+  background:color-mix(in srgb,var(--movie-accent) 24%,#111827);
+  color:#fff;
+}
+#movie-details.movie-personal-theme .cinema-back-button{
+  border-color:color-mix(in srgb,var(--movie-accent) 58%,transparent);
+}
+/* =====================================
+CINEMATCH RESPONSIVE DESKTOP LAYOUT
+Preserves existing mobile appearance
+===================================== */
+
+html {
+width: 100%;
+overflow-x: hidden;
 }
 
-#trendingMovies .discovery-card,
-#upcomingMovies .discovery-card {
-    flex: 0 0 100%;
-    width: 100%;
-    min-width: 100%;
-    box-sizing: border-box;
+body {
+width: 100%;
+min-width: 320px;
+overflow-x: hidden;
 }
 
-#trendingMovies .discovery-card img,
-#upcomingMovies .discovery-card img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    display: block;
+#mainContent {
+width: 100%;
+margin: 0 auto;
 }
 
-#trendingMovies .discovery-card h3,
-#upcomingMovies .discovery-card h3 {
+#movies,
+.movie-discovery,
+#language-section,
+.top-buttons,
+.search-box {
+width: 100%;
+max-width: 1500px;
+margin-left: auto;
+margin-right: auto;
+}
+
+/* TABLETS */
+@media (min-width: 601px) and (max-width: 900px) {
+
+.site-header {
+    padding: 20px 28px;
+}
+
+#mainContent {
+    padding: 18px;
+}
+
+#movies {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 170px;
+    gap: 12px;
+}
+
+#upcomingMovies .discovery-card,
+#trendingMovies .discovery-card {
+    flex-basis: 165px;
+    width: 165px;
+    min-width: 165px;
+}
+
+.discovery-card img {
+    height: 220px;
+}
+
+.filter-check-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.filter-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+}
+
+/* LAPTOPS AND DESKTOPS */
+@media (min-width: 901px) {
+
+.site-header {
+    padding: 25px 5%;
+}
+
+.site-header h1 {
+    font-size: 38px;
+}
+
+.site-header .tagline {
+    font-size: 18px;
+}
+
+#mainContent {
+    padding: 25px 4%;
+}
+
+/* Login */
+.auth-container {
+    max-width: 850px;
+    min-height: 400px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-content {
+    width: 100%;
+    max-width: 430px;
+    padding: 25px;
+}
+
+/* Discovery sections */
+.movie-discovery {
+    max-width: 1500px;
+    gap: 24px;
+}
+
+.movie-discovery section {
+    padding: 20px;
+}
+
+.movie-discovery section h2 {
+    font-size: 22px;
+}
+
+#upcomingMovies .discovery-card,
+#trendingMovies .discovery-card {
+    flex: 0 0 185px;
+    width: 185px;
+    min-width: 185px;
+}
+
+.discovery-card img {
+    height: 260px;
+}
+
+.discovery-card h3 {
+    font-size: 15px;
+}
+
+/* Search results: mixed-size poster mosaic */
+#movies {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 190px;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+#movies .movie-card h3 {
+    font-size: 15px;
+    padding: 40px 10px 12px;
+}
+
+/* Movie details */
+#movie-details {
+    max-width: 1250px;
+    margin: 25px auto;
+}
+
+.cinema-hero {
+    min-height: 440px;
+    padding: 40px;
+}
+
+.cinema-hero-content {
+    max-width: 1100px;
+    gap: 35px;
+}
+
+.cinema-main-poster {
+    width: 240px;
+    max-width: 30%;
+}
+
+.cinema-main-info h1 {
+    font-size: 42px;
+}
+
+.cinema-overview {
     font-size: 16px;
-    padding: 5px;
+    line-height: 1.9;
+    margin: 0 25px;
 }
 
-#trendingMovies .discovery-card p,
-#upcomingMovies .discovery-card p {
-    font-size: 14px;
+.cinema-section-title {
+    margin-left: 25px;
+    font-size: 23px;
 }
 
-#trendingMovies .discovery-card button,
-#upcomingMovies .discovery-card button {
-    width: calc(100% - 14px);
-    margin: 7px;
-    padding: 11px;
-    font-size: 14px;
+.cinema-cast-list {
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+.cinema-cast-card {
+    flex-basis: 155px;
+}
+
+.cinema-cast-card img {
+    height: 190px;
+}
+
+.cinema-key-crew {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0 25px;
+}
+
+.cinema-review-section {
+    margin: 20px 25px;
+    padding: 22px;
+}
+
+/* Watchlist */
+#watchlist-section {
+    padding: 35px 5%;
+}
+
+#watchlistMovies {
+    max-width: 1450px;
+    margin: 25px auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#watchlistMovies .movie-card {
+    min-height: 300px;
+}
+
+#watchlistMovies img {
+    height: 220px;
+}
+
+/* Advanced filters */
+#filterPage {
+    padding: 30px 5%;
+}
+
+.filter-panel {
+    max-width: 1100px;
+    padding: 28px;
+}
+
+.filter-check-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.filter-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sort-field {
+    grid-column: auto;
+}
+
+.filter-results {
+    max-width: 1300px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.filter-results .movie-card img {
+    height: 230px;
+}
+
+/* Game */
+#movie-game {
+    max-width: 650px;
+    padding: 30px;
+}
+
+/* Profile */
+#profileSection {
+    max-width: 750px;
+    padding: 30px;
+}
+
+#profileSection p {
+    font-size: 15px;
+}
+
+.account-bar {
+    padding: 12px 5% 18px;
+}
+
+.search-box {
+    max-width: 800px;
+}
+
+}
+
+/* LARGE DESKTOP MONITORS */
+@media (min-width: 1400px) {
+
+#mainContent {
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+#movies {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 205px;
+    gap: 18px;
+}
+
+.movie-discovery section {
+    padding: 24px;
+}
+
+#upcomingMovies .discovery-card,
+#trendingMovies .discovery-card {
+    flex-basis: 200px;
+    width: 200px;
+    min-width: 200px;
+}
+
+.discovery-card img {
+    height: 280px;
+}
+
+}
+
+/* Prevent oversized content from breaking small screens */
+img {
+max-width: 100%;
+}
+
+input,
+select,
+textarea {
+max-width: 100%;
+}
+
+@media (max-width: 600px) {
+#mainContent {
+padding: 10px;
+}
+
+#movies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 125px;
+}
+
 }
